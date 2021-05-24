@@ -34,12 +34,12 @@ admin felület
 - SunEditor.js 2.38.1  (https://github.com/JiHong88/SunEditor/tree/master/dist)
 
 Ezek figyelembe vételével a böngésző támogatás a következőképpen alakul:
-Microsoft Internet Explorer: 6+ Admin felület: 11
-Firefox: utolsó 2 kiadás
-Google Chrome: utolsó 2 kiadás (de elvben 45+)
-Microsoft Edge: utolsó 2 kiadás
-Safari: utolsó 2 kiadás
-Opera: utolsó 2 kiadás
+* Microsoft Internet Explorer: 6+ Admin felület: 11
+* Firefox: utolsó 2 kiadás
+* Google Chrome: utolsó 2 kiadás (de elvben 45+)
+* Microsoft Edge: utolsó 2 kiadás
+* Safari: utolsó 2 kiadás
+* Opera: utolsó 2 kiadás
 
 # 4. Telepítés
 ## 4.1. Adatbázis
@@ -79,14 +79,14 @@ szerkesztésével lehet módositani.
 A telepítéshez a következő configok átírása az alapértékekről nélkülözhetetlen a
 rendszer működéséhez:
 
-$dbServer           => Az adatbázis szerver elérése (ip cim, vagy alias)
-$dbName             => Az adatbázis séma megnevezése
-$dbUser             => A rendszer által az adatbázis kapcsolathoz használt user
-$dbPwd              => A rendszer által az adatbázis kapcsolathoz használt user
+* $dbServer           => Az adatbázis szerver elérése (ip cim, vagy alias)
+* $dbName             => Az adatbázis séma megnevezése
+* $dbUser             => A rendszer által az adatbázis kapcsolathoz használt user
+* $dbPwd              => A rendszer által az adatbázis kapcsolathoz használt user
                        jelszava (clear text módban)
-$baseUrl            => A rendszert milyen url-en lehet elérni
+* $baseUrl            => A rendszert milyen url-en lehet elérni
                        (pl. https://peldaoldal.hu)
-$passwordSalt       => Egyedileg generált string (pl. uuid).
+* $passwordSalt       => Egyedileg generált string (pl. uuid).
                        Biztonsági okokból javasolt megváltoztatni.
                        Figyelem! Amikor ez megváltoztatásra kerül, a felhasználók
                        addig használt jelszavai érvényüket vesztik (az admin
@@ -94,34 +94,33 @@ $passwordSalt       => Egyedileg generált string (pl. uuid).
                        A generálás leírását lásd az 5-ik fejezetben.
 
 A configban még a következő értékeket változtathatunk:
-$loginTiral         => Meghatározza, hogy kitiltás előtt mennyi alkalommal
+* $loginTiral         => Meghatározza, hogy kitiltás előtt mennyi alkalommal
                        próbálkozhat a felhasználó az admin oldalra történő
                        bejelentkezéssel.
                        Itt csak egész számot lehetséges megadni.
                        Ha 0 akkor nem történik soha kitiltás
                        de ez nem javasolt, mert így a rendszer kitett a
                        rosszindulatú brute force támadásnak.
-$forrbidenTime      => Meghatározza, hogy mennyi időre kerüljön kitiltásra
+* $forrbidenTime      => Meghatározza, hogy mennyi időre kerüljön kitiltásra
                        az admin oldalról a felhasználó ha $loginTrial
                        paraméterben megadott alkalomnál többször próbálkozott
                        hibás jelszóval. Az érték percben számolt. Csak egész számot
                        lehet megadni.
                        Az értékét nem javasolt 30 alá állítani mert így a rendszer
                        kitett a rosszindulatú brute force támadásnak.
-$logFileName        => A rendszer milyen fájlnévvel készítsen log állományt.
-$logFilePath        => Meghatározza, hogy a log fájlt melyik könyvtárba készítse
+* $logFileName        => A rendszer milyen fájlnévvel készítsen log állományt.
+* $logFilePath        => Meghatározza, hogy a log fájlt melyik könyvtárba készítse
                        a rendszer.
                        Fontos hogy a log könyvtárra az apache-t futtató
                        technikai felhasználónak írás/olvasási joga legyen.
-$forrbiddenPasswords=> Az itt ; felsorolt jelszavakat nem választhatják a
+* $forrbiddenPasswords=> Az itt ; felsorolt jelszavakat nem választhatják a
                        felhasználók.
-$uploadFileByteLimit=> Az itt megadott byte érte a maximum amekkora fájlt a
+* $uploadFileByteLimit=> Az itt megadott byte érte a maximum amekkora fájlt a
                        felhasználók feltölthetnek.
 
 # 5. Első bejelentkezés az admin felületre.
 
-Ha a fentiekben a javasoltnak megfelelően módosítottuk a $passwordSalt
-értékét akkor az admin user-nek szükséges azt frissiteni az adatbázisban.
+Ha a fentiekben a javasoltnak megfelelően módosítottuk a $passwordSalt értékét akkor az admin user-nek szükséges azt frissiteni az adatbázisban.
 
 Ehhez a következő sql-t kell lefuttatni:
 update sys_user set user_pwd = 'új password hash' where user_name = 'admin';
