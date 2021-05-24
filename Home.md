@@ -57,8 +57,10 @@ A telepítő csomagban található következő könyvtárak és teljes tartalmú
 másolása tárhelyre:
 - admin
 - config
+- css
 - dal
 - includes
+- js
 - log
 - rest
 - templates
