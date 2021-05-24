@@ -1,4 +1,4 @@
-# 1. A rendszer Bemutatkozás
+# 1. A rendszer bemutatás
 
 A rendszer célja, hogy egy rendkívül egyszerű CMS rendszert biztositson, ahol
 a felhasználók könnyen tudjanak egy egyszerű weboldalt szerkeszteni.
