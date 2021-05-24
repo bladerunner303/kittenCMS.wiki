@@ -155,7 +155,7 @@ Ezt követően a példa alapján az admin oldalon admin felhasználóval és
 'titkosjelszavam' jelszó párossal be lehet lépni.
 
 Ha nem változtattuk meg a telepítéskor a config-ban $passwordSalt config értékét
-az első telepítés után akkor az admin felhasználó admin123 jelszóval tud belépni
+az első telepítés után akkor az admin felhasználó admin jelszóval tud belépni
 (De ez igen gyenge védelem. Ha így tennénk mindenféleképpen változtassuk meg
 az admin felhasználó jelszavát!!!)
 
