@@ -53,8 +53,12 @@ a rendszernek létrehozott sémára.
 GRANT SELECT, INSERT, DELETE
 
 ## 4.2. Fájlok felmásolása
-A telepítő csomagban található következő könyvtárak és teljes tartalmúk
+A telepítő csomagban található következő fájlok, könyvtárak és teljes tartalmuk
 másolása tárhelyre:
+Fájlok: 
+- index.php
+
+Könyvtárak: 
 - admin
 - config
 - css
